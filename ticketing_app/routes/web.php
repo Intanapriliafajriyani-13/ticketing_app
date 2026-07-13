@@ -15,6 +15,17 @@ Route::get('/events/{event}', [EventController::class, 'show'])->name('events.sh
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
 
+// Event management routes (admin)
+Route::prefix('admin')->name('admin.events.')->middleware(['auth', 'verified'])->group(function () {
+    Route::get('/events', [EventController::class, 'index'])->name('index');
+    Route::get('/events/create', [EventController::class, 'create'])->name('create');
+    Route::get('/events/export', [EventController::class, 'export'])->name('export');
+    Route::post('/events', [EventController::class, 'store'])->name('store');
+    Route::get('/events/{event}/edit', [EventController::class, 'edit'])->name('edit');
+    Route::put('/events/{event}', [EventController::class, 'update'])->name('update');
+    Route::delete('/events/{event}', [EventController::class, 'destroy'])->name('destroy');
+});
+
 // Category routes (admin)
 Route::prefix('admin')->name('categories.')->middleware(['auth', 'verified'])->group(function () {
     Route::get('/categories', [DashboardController::class, 'index'])->name('index');
