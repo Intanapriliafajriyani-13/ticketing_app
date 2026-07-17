@@ -4,6 +4,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LokasiController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -33,6 +34,16 @@ Route::prefix('admin')->name('categories.')->middleware(['auth', 'verified'])->g
     Route::post('/categories', [CategoryController::class, 'store'])->name('store');
     Route::put('/categories/{id}', [CategoryController::class, 'update'])->name('update');
     Route::delete('/categories/{id}', [CategoryController::class, 'destroy'])->name('destroy');
+});
+
+// Lokasi routes (admin)
+Route::prefix('admin')->name('admin.lokasi.')->middleware(['auth', 'verified'])->group(function () {
+    Route::get('/lokasi', [LokasiController::class, 'index'])->name('index');
+    Route::get('/lokasi/create', [LokasiController::class, 'create'])->name('create');
+    Route::post('/lokasi', [LokasiController::class, 'store'])->name('store');
+    Route::get('/lokasi/{lokasi}/edit', [LokasiController::class, 'edit'])->name('edit');
+    Route::put('/lokasi/{lokasi}', [LokasiController::class, 'update'])->name('update');
+    Route::delete('/lokasi/{lokasi}', [LokasiController::class, 'destroy'])->name('destroy');
 });
 
 Route::middleware('auth')->group(function () {

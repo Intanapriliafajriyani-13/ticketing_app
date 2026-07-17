@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Event;
 use App\Models\Kategori;
+use App\Models\Lokasi;
 use App\Http\Requests\EventFormRequest;
 use App\Exports\EventsExport;
 use Illuminate\Http\Request;
@@ -50,7 +51,8 @@ class EventController extends Controller
     public function create()
     {
         $categories = Kategori::all();
-        return view('pages.admin.events.create', compact('categories'));
+        $lokasis     = Lokasi::where('aktif', 'Y')->orderBy('nama_lokasi')->get();
+        return view('pages.admin.events.create', compact('categories', 'lokasis'));
     }
 
     /**
@@ -105,9 +107,10 @@ class EventController extends Controller
     {
         $event->load('tikets');
         $categories = Kategori::all();
-        $hasSales = $event->hasSales();
+        $lokasis     = Lokasi::where('aktif', 'Y')->orderBy('nama_lokasi')->get();
+        $hasSales   = $event->hasSales();
 
-        return view('pages.admin.events.edit', compact('event', 'categories', 'hasSales'));
+        return view('pages.admin.events.edit', compact('event', 'categories', 'lokasis', 'hasSales'));
     }
 
     /**

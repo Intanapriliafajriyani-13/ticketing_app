@@ -62,13 +62,23 @@
                     </select>
                 </div>
 
-                <!-- Lokasi -->
+                <!-- Lokasi Dropdown -->
                 <div class="space-y-2">
                     <label for="lokasi" class="block">
                         <span class="text-sm font-medium">Lokasi</span>
                         <span class="text-error">*</span>
                     </label>
-                    <input type="text" id="lokasi" name="lokasi" value="{{ old('lokasi') }}" required class="input input-bordered w-full">
+                    <select id="lokasi" name="lokasi" required class="select select-bordered w-full">
+                        <option value="" disabled selected>Pilih Lokasi</option>
+                        @foreach($lokasis as $lok)
+                            <option value="{{ $lok->nama_lokasi }}" {{ old('lokasi') == $lok->nama_lokasi ? 'selected' : '' }}>
+                                {{ $lok->nama_lokasi }}
+                            </option>
+                        @endforeach
+                    </select>
+                    @if($lokasis->isEmpty())
+                        <span class="text-xs text-warning block">⚠ Belum ada data lokasi. Silakan tambah lokasi terlebih dahulu.</span>
+                    @endif
                 </div>
 
                 <!-- Tanggal & Waktu -->
